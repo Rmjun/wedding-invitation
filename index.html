@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>冉茂军 & 胡娟 · 婚礼请柬</title>
+    
+    <!-- Open Graph for WeChat sharing -->
+    <meta property="og:title" content="冉茂军 & 胡娟 · 婚礼请柬">
+    <meta property="og:description" content="诚挚邀请您参加我们的婚礼 | 2026年8月12日">
+    <meta property="og:image" content="https://rmjun.github.io/wedding-invitation/cover-preview.jpg">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://rmjun.github.io/wedding-invitation/">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+SC:wght@300;400;500;600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html, body {
+            width: 100%; height: 100%;
+            overflow: hidden;
+            font-family: 'Noto Serif SC', 'PingFang SC', 'Microsoft YaHei', serif;
+            background: #f5f0eb;
+        }
+        
+        .book {
+            width: 100%; height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #faf8f3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 30px;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+            opacity: 0;
+            transform: translateX(100%);
+            pointer-events: none;
+        }
+        
+        .page.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+        
+        .page.prev {
+            opacity: 0;
+            transform: translateX(-30%);
+        }
+        
+        /* 纸张纹理 */
+        .page::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 10%, rgba(244, 143, 177, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 90%, rgba(212, 165, 116, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        /* 花瓣动画 */
+        .petal {
+            position: absolute;
+            opacity: 0.4;
+            animation: floatPetal 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes floatPetal {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+            50% { transform: translateY(-10px) rotate(5deg); opacity: 0.5; }
+        }
+        
+        /* ========== 封面页 ========== */
+        .cover-page .top-en {
+            font-family: 'Playfair Display', serif;
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: #b09a94;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .cover-page .top-en::before, .cover-page .top-en::after {
+            content: '—';
+            margin: 0 8px;
+            color: #d4a574;
+        }
+        
+        .cover-page .main-title {
+            font-size: 38px;
+            font-weight: 700;
+            color: #3d3029;
+            letter-spacing: 6px;
+            margin-bottom: 12px;
+        }
+        
+        .cover-page .sub-title {
+            font-family: 'ZCOOL XiaoWei', serif;
+            font-size: 14px;
+            color: #c48b9f;
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+        }
+        
+        .cover-page .divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        .cover-page .divider-line {
+            width: 50px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #d4a574, transparent);
+        }
+        .cover-page .divider-icon {
+            color: #d4a574;
+            font-size: 16px;
+        }
+        
+        .cover-page .names {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+        .cover-page .name {
+            font-size: 24px;
+            font-weight: 600;
+            color: #3d3029;
+            letter-spacing: 3px;
+        }
+        .cover-page .name-heart {
+            color: #e8a0aa;
+            font-size: 18px;
+            animation: pulseHeart 1.5s ease-in-out infinite;
+        }
+        @keyframes pulseHeart {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        
+        .cover-page .date-info {
+            text-align: center;
+        }
+        .cover-page .date-en {
+            font-family: 'Playfair Display', serif;
+            font-size: 12px;
+            color: #b09a94;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+        }
+        .cover-page .date-cn {
+            font-size: 15px;
+            color: #8b7068;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+        }
+        .cover-page .date-lunar {
+            font-size: 12px;
+            color: #b8a49c;
+            letter-spacing: 1px;
+        }
+        
+        .cover-page .hint {
+            position: absolute;
+            bottom: 60px;
+            font-size: 12px;
+            color: #c4b5ab;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        /* ========== 邀请页 ========== */
+        .invite-page {
+            padding: 30px 25px;
+        }
+        
+        .invite-page .top-en {
+            font-family: 'Playfair Display', serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #b09a94;
+            margin-bottom: 8px;
+        }
+        
+        .invite-page .main-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #3d3029;
+            letter-spacing: 4px;
+            margin-bottom: 8px;
+        }
+        
+        .invite-page .sub-title {
+            font-size: 13px;
+            color: #8b7068;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+        
+        .invite-page .photo-frame {
+            width: 220px;
+            height: 280px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            overflow: hidden;
+            border: 3px solid rgba(255,255,255,0.8);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            position: relative;
+        }
+        .invite-page .photo-frame img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+        
+        .invite-page .invite-text {
+            text-align: center;
+            font-size: 15px;
+            line-height: 2;
+            color: #5a4a42;
+            margin-bottom: 20px;
+        }
+        .invite-page .invite-text .highlight {
+            color: #c48b9f;
+            font-weight: 500;
+        }
+        
+        .invite-page .divider-ornament {
+            width: 200px;
+            height: 20px;
+            margin: 15px 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20'%3E%3Cpath d='M0 10h80M120 10h80' stroke='%23d4a574' stroke-width='1' fill='none'/%3E%3Ccircle cx='100' cy='10' r='3' fill='%23d4a574'/%3E%3C/svg%3E") center/contain no-repeat;
+        }
+        
+        .invite-page .info-box {
+            text-align: left;
+            font-size: 13px;
+            color: #6b5b52;
+            line-height: 1.8;
+        }
+        .invite-page .info-box .label {
+            color: #b09a94;
+            margin-right: 8px;
+        }
+        
+        .invite-page .qr-section {
+            position: absolute;
+            bottom: 40px;
+            right: 30px;
+            text-align: center;
+        }
+        .invite-page .qr-code {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 4px;
+            padding: 4px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        .invite-page .qr-hint {
+            font-size: 9px;
+            color: #bbb;
+            margin-top: 4px;
+            line-height: 1.3;
+        }
+        
+        /* ========== 尾页 ========== */
+        .end-page .top-en {
+            font-family: 'Playfair Display', serif;
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: #b09a94;
+            margin-bottom: 30px;
+        }
+        .end-page .top-en::before, .end-page .top-en::after {
+            content: '—';
+            margin: 0 8px;
+            color: #d4a574;
+        }
+        
+        .end-page .thanks-title {
+            font-size: 32px;
+            font-weight: 600;
+            color: #3d3029;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+        }
+        
+        .end-page .divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        .end-page .divider-line {
+            width: 50px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #d4a574, transparent);
+        }
+        .end-page .divider-icon {
+            color: #d4a574;
+            font-size: 16px;
+        }
+        
+        .end-page .thanks-text {
+            font-size: 14px;
+            line-height: 2.2;
+            color: #6b5b52;
+            text-align: center;
+            letter-spacing: 1px;
+            margin-bottom: 35px;
+        }
+        .end-page .thanks-text p {
+            margin-bottom: 8px;
+        }
+        .end-page .highlight {
+            color: #c48b9f;
+            font-weight: 500;
+        }
+        
+        .end-page .signature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        .end-page .sig-name {
+            font-family: 'ZCOOL XiaoWei', serif;
+            font-size: 18px;
+            color: #8b7068;
+            letter-spacing: 2px;
+        }
+        .end-page .sig-heart {
+            color: #e8a0aa;
+            font-size: 14px;
+        }
+        
+        .end-page .date {
+            font-family: 'Playfair Display', serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #c4b5ab;
+        }
+        
+        /* 翻页指示器 */
+        .page-indicator {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 100;
+        }
+        .page-indicator .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(196, 139, 159, 0.3);
+            transition: all 0.3s;
+        }
+        .page-indicator .dot.active {
+            background: #c48b9f;
+            width: 20px;
+            border-radius: 4px;
+        }
+        
+        /* 翻页提示 */
+        .swipe-hint {
+            position: fixed;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            color: #c4b5ab;
+            opacity: 0.7;
+            animation: fadeHint 3s infinite;
+            z-index: 100;
+        }
+        @keyframes fadeHint {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+    <div class="book" id="book">
+        <!-- 花瓣装饰 -->
+        <svg class="petal" style="top:10%;left:8%;width:24px;animation-delay:0s;" viewBox="0 0 30 40"><ellipse cx="15" cy="20" rx="10" ry="16" fill="#f8d4dc"/></svg>
+        <svg class="petal" style="top:20%;right:10%;width:18px;animation-delay:2s;" viewBox="0 0 30 40"><ellipse cx="15" cy="20" rx="8" ry="13" fill="#fce4ec"/></svg>
+        <svg class="petal" style="bottom:25%;left:12%;width:20px;animation-delay:4s;" viewBox="0 0 30 40"><ellipse cx="15" cy="20" rx="9" ry="14" fill="#f8bbd9"/></svg>
+        <svg class="petal" style="bottom:15%;right:8%;width:16px;animation-delay:6s;" viewBox="0 0 30 40"><ellipse cx="15" cy="20" rx="7" ry="12" fill="#fce4ec"/></svg>
+
+        <!-- ========== 第1页：封面 ========== -->
+        <div class="page cover-page active" data-index="0">
+            <p class="top-en">Wedding Invitation</p>
+            <h1 class="main-title">我们结婚啦</h1>
+            <p class="sub-title">诚邀您参加我们的婚礼</p>
+            
+            <div class="divider">
+                <span class="divider-line"></span>
+                <span class="divider-icon">♡</span>
+                <span class="divider-line"></span>
+            </div>
+            
+            <div class="names">
+                <span class="name">冉茂军</span>
+                <span class="name-heart">♥</span>
+                <span class="name">胡娟</span>
+            </div>
+            
+            <div class="date-info">
+                <p class="date-en">August 12th, 2026</p>
+                <p class="date-cn">二〇二六年八月十二日 · 午时</p>
+                <p class="date-lunar">农历六月三十</p>
+            </div>
+            
+            <p class="hint">点击或向右滑动 →</p>
+        </div>
+
+        <!-- ========== 第2页：邀请详情 ========== -->
+        <div class="page invite-page" data-index="1">
+            <p class="top-en">WE ARE MARRIED</p>
+            <h1 class="main-title">我们结婚啦</h1>
+            <p class="sub-title">诚邀您参加我们的婚礼</p>
+            
+            <div class="photo-frame">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400&h=500&fit=crop" alt="新人照片">
+            </div>
+            
+            <div class="divider-ornament"></div>
+            
+            <div class="invite-text">
+                <p>诚挚邀请<span class="highlight">您</span>出席</p>
+                <p>我们的新婚典礼</p>
+                <p>分享我们的幸福和喜悦</p>
+            </div>
+            
+            <div class="divider-ornament"></div>
+            
+            <div class="info-box">
+                <p><span class="label">[ 时间 ]</span>2026年8月12日 12:00PM</p>
+                <p><span class="label">[ 地点 ]</span>四川省达州市宣汉县清溪镇宏文街</p>
+            </div>
+            
+            <div class="qr-section">
+                <div class="qr-code">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A//rmjun.github.io/wedding-invitation/" width="100%" alt="二维码">
+                </div>
+                <p class="qr-hint">长按识别二维码<br>查看定位和视频</p>
+            </div>
+        </div>
+
+        <!-- ========== 第3页：尾页 ========== -->
+        <div class="page end-page" data-index="2">
+            <p class="top-en">Thank You</p>
+            <h2 class="thanks-title">感谢有你</h2>
+            
+            <div class="divider">
+                <span class="divider-line"></span>
+                <span class="divider-icon">♡</span>
+                <span class="divider-line"></span>
+            </div>
+            
+            <div class="thanks-text">
+                <p>感谢您从百忙之中拨冗前来，</p>
+                <p>见证我们人生中最重要的时刻。</p>
+                <p style="margin-top:10px;">有您的<span class="highlight">祝福与陪伴</span>，</p>
+                <p>是我们最大的幸福。</p>
+                <p style="margin-top:10px;">这份温暖，我们将永远珍藏。</p>
+            </div>
+            
+            <div class="signature">
+                <span class="sig-name">冉茂军</span>
+                <span class="sig-heart">♥</span>
+                <span class="sig-name">胡娟</span>
+            </div>
+            
+            <p class="date">2026.08.12</p>
+        </div>
+    </div>
+
+    <!-- 页码指示器 -->
+    <div class="page-indicator">
+        <div class="dot active" data-index="0"></div>
+        <div class="dot" data-index="1"></div>
+        <div class="dot" data-index="2"></div>
+    </div>
+
+    <!-- 翻页提示 -->
+    <p class="swipe-hint" id="swipeHint">点击或滑动翻页</p>
+
+    <script>
+        let currentPage = 0;
+        const pages = document.querySelectorAll('.page');
+        const dots = document.querySelectorAll('.page-indicator .dot');
+        const totalPages = pages.length;
+        let startX = 0;
+        let startY = 0;
+
+        function goToPage(index) {
+            if (index < 0 || index >= totalPages) return;
+            
+            pages.forEach((page, i) => {
+                page.classList.remove('active', 'prev');
+                if (i === index) {
+                    page.classList.add('active');
+                } else if (i < index) {
+                    page.classList.add('prev');
+                }
+            });
+            
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+            
+            currentPage = index;
+            
+            // 隐藏翻页提示（翻到第二页后）
+            if (currentPage > 0) {
+                document.getElementById('swipeHint').style.opacity = '0';
+            }
+        }
+
+        // 点击翻页
+        document.getElementById('book').addEventListener('click', (e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            if (x > rect.width / 2) {
+                goToPage(currentPage + 1);
+            } else {
+                goToPage(currentPage - 1);
+            }
+        });
+
+        // 滑动翻页
+        document.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+        }, { passive: true });
+
+        document.addEventListener('touchend', (e) => {
+            const endX = e.changedTouches[0].clientX;
+            const endY = e.changedTouches[0].clientY;
+            const diffX = startX - endX;
+            const diffY = startY - endY;
+            
+            // 水平滑动距离大于垂直滑动，且超过50px
+            if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+                if (diffX > 0) {
+                    goToPage(currentPage + 1); // 左滑下一页
+                } else {
+                    goToPage(currentPage - 1); // 右滑上一页
+                }
+            }
+        }, { passive: true });
+
+        // 键盘翻页
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                goToPage(currentPage + 1);
+            } else if (e.key === 'ArrowLeft') {
+                goToPage(currentPage - 1);
+            }
+        });
+    </script>
+</body>
+</html>
