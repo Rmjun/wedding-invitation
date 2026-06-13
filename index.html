@@ -78,103 +78,135 @@
             50% { transform: translateY(-10px) rotate(5deg); opacity: 0.5; }
         }
         
-        /* ========== 封面页 ========== */
-        .cover-page .top-en {
-            font-family: 'Playfair Display', serif;
-            font-size: 11px;
-            letter-spacing: 4px;
-            color: #b09a94;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-        }
-        .cover-page .top-en::before, .cover-page .top-en::after {
-            content: '—';
-            margin: 0 8px;
-            color: #d4a574;
+        /* ========== 封面页 - 中式红金风格 ========== */
+        .cover-page {
+            background: linear-gradient(135deg, #c41e3a 0%, #a01729 50%, #8b1225 100%);
+            position: relative;
+            overflow: hidden;
         }
         
-        .cover-page .main-title {
-            font-size: 38px;
-            font-weight: 700;
-            color: #3d3029;
-            letter-spacing: 6px;
-            margin-bottom: 12px;
+        /* 红色背景暗纹（祥云/波浪纹理）*/
+        .cover-page::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse at 30% 20%, rgba(212,175,55,0.08) 0%, transparent 40%),
+                radial-gradient(ellipse at 70% 80%, rgba(212,175,55,0.06) 0%, transparent 40%);
+            pointer-events: none;
         }
         
-        .cover-page .sub-title {
-            font-family: 'ZCOOL XiaoWei', serif;
-            font-size: 14px;
-            color: #c48b9f;
-            letter-spacing: 3px;
-            margin-bottom: 40px;
+        /* 中式回纹边框 */
+        .cover-border {
+            position: absolute;
+            top: 12px; left: 12px; right: 12px; bottom: 12px;
+            border: 2px solid rgba(212,175,55,0.6);
+            pointer-events: none;
         }
+        /* 四角回纹装饰 */
+        .corner-deco {
+            position: absolute;
+            width: 36px; height: 36px;
+            border-color: rgba(212,175,55,0.7);
+            border-style: solid;
+            pointer-events: none;
+        }
+        .corner-deco.tl { top: 6px; left: 6px; border-width: 3px 0 0 3px; }
+        .corner-deco.tr { top: 6px; right: 6px; border-width: 3px 3px 0 0; }
+        .corner-deco.bl { bottom: 6px; left: 6px; border-width: 0 0 3px 3px; }
+        .corner-deco.br { bottom: 6px; right: 6px; border-width: 0 3px 3px 0; }
         
-        .cover-page .divider {
+        /* 祥云装饰 */
+        .cloud-deco {
+            position: absolute;
+            opacity: 0.25;
+            pointer-events: none;
+        }
+        .cloud-deco svg { fill: #d4af37; }
+        
+        /* 双喜字圆形区域 */
+        .xi-circle {
+            width: 160px; height: 160px;
+            border-radius: 50%;
+            border: 3px solid rgba(212,175,55,0.7);
             display: flex;
             align-items: center;
-            gap: 10px;
+            justify-content: center;
             margin-bottom: 30px;
+            box-shadow: 0 0 30px rgba(212,175,55,0.15), inset 0 0 20px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 2;
         }
-        .cover-page .divider-line {
-            width: 50px;
-            height: 1px;
-            background: linear-gradient(to right, transparent, #d4a574, transparent);
-        }
-        .cover-page .divider-icon {
-            color: #d4a574;
-            font-size: 16px;
+        .xi-text {
+            font-size: 72px;
+            font-weight: 900;
+            color: #d4af37;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            line-height: 1;
+            letter-spacing: -4px;
         }
         
         .cover-page .names {
             display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 16px;
-            margin-bottom: 30px;
+            gap: 8px;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 2;
         }
         .cover-page .name {
-            font-size: 24px;
+            font-family: 'ZCOOL XiaoWei', 'Noto Serif SC', serif;
+            font-size: 28px;
             font-weight: 600;
-            color: #3d3029;
+            color: #d4af37;
+            letter-spacing: 6px;
+        }
+        .cover-page .name-and {
+            font-family: 'Playfair Display', serif;
+            font-size: 13px;
+            color: rgba(212,175,55,0.65);
             letter-spacing: 3px;
+            font-style: italic;
         }
-        .cover-page .name-heart {
-            color: #e8a0aa;
-            font-size: 18px;
-            animation: pulseHeart 1.5s ease-in-out infinite;
-        }
-        @keyframes pulseHeart {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.15); }
+        .cover-page .name-and::before,
+        .cover-page .name-and::after {
+            content: '';
+            display: inline-block;
+            width: 30px;
+            height: 1px;
+            background: rgba(212,175,55,0.4);
+            vertical-align: middle;
+            margin: 0 10px;
         }
         
-        .cover-page .date-info {
-            text-align: center;
+        .cover-page .invite-title {
+            font-family: 'ZCOOL XiaoWei', 'Noto Serif SC', serif;
+            font-size: 26px;
+            color: #d4af37;
+            letter-spacing: 8px;
+            margin-top: 18px;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 2;
         }
-        .cover-page .date-en {
-            font-family: 'Playfair Display', serif;
-            font-size: 12px;
-            color: #b09a94;
-            letter-spacing: 2px;
-            margin-bottom: 6px;
-        }
-        .cover-page .date-cn {
-            font-size: 15px;
-            color: #8b7068;
-            letter-spacing: 2px;
-            margin-bottom: 4px;
-        }
-        .cover-page .date-lunar {
-            font-size: 12px;
-            color: #b8a49c;
+        
+        .cover-page .address-line {
+            font-size: 13px;
+            color: rgba(255,230,200,0.75);
             letter-spacing: 1px;
+            position: relative;
+            z-index: 2;
+            line-height: 1.6;
         }
         
         .cover-page .hint {
             position: absolute;
             bottom: 60px;
             font-size: 12px;
-            color: #c4b5ab;
+            color: rgba(255,230,200,0.5);
             animation: bounce 2s infinite;
+            z-index: 2;
         }
         @keyframes bounce {
             0%, 100% { transform: translateY(0); }
@@ -402,29 +434,49 @@
         <svg class="petal" style="bottom:25%;left:12%;width:20px;animation-delay:4s;" viewBox="0 0 30 40"><ellipse cx="15" cy="20" rx="9" ry="14" fill="#f8bbd9"/></svg>
         <svg class="petal" style="bottom:15%;right:8%;width:16px;animation-delay:6s;" viewBox="0 0 30 40"><ellipse cx="15" cy="20" rx="7" ry="12" fill="#fce4ec"/></svg>
 
-        <!-- ========== 第1页：封面 ========== -->
+        <!-- ========== 第1页：封面（中式红金风格）========== -->
         <div class="page cover-page active" data-index="0">
-            <p class="top-en">Wedding Invitation</p>
-            <h1 class="main-title">我们结婚啦</h1>
-            <p class="sub-title">诚邀您参加我们的婚礼</p>
+            <!-- 边框装饰 -->
+            <div class="cover-border"></div>
+            <div class="corner-deco tl"></div>
+            <div class="corner-deco tr"></div>
+            <div class="corner-deco bl"></div>
+            <div class="corner-deco br"></div>
             
-            <div class="divider">
-                <span class="divider-line"></span>
-                <span class="divider-icon">♡</span>
-                <span class="divider-line"></span>
+            <!-- 祥云装饰 - 左上 -->
+            <div class="cloud-deco" style="top:60px;left:20px;width:50px;">
+                <svg viewBox="0 0 100 40"><path d="M10,30 Q15,10 35,18 Q45,5 65,16 Q80,8 90,25 Q95,32 85,34 Q70,38 55,32 Q35,38 20,32 Q5,36 10,30Z"/></svg>
+            </div>
+            <!-- 祥云装饰 - 右上 -->
+            <div class="cloud-deco" style="top:80px;right:15px;width:55px;">
+                <svg viewBox="0 0 100 40"><path d="M10,28 Q12,12 32,17 Q42,6 62,15 Q78,7 88,24 Q94,30 84,33 Q68,37 53,31 Q38,36 22,31 Q6,34 10,28Z"/></svg>
+            </div>
+            <!-- 祥云装饰 - 左下 -->
+            <div class="cloud-deco" style="bottom:120px;left:15px;width:48px;">
+                <svg viewBox="0 0 100 40"><path d="M8,29 Q14,13 34,19 Q44,4 64,17 Q79,9 89,26 Q96,33 86,35 Q68,39 52,32 Q36,38 20,32 Q4,35 8,29Z"/></svg>
+            </div>
+            <!-- 祥云装饰 - 右下 -->
+            <div class="cloud-deco" style="bottom:90px;right:22px;width:52px;">
+                <svg viewBox="0 0 100 40"><path d="M12,27 Q16,11 36,16 Q46,3 66,14 Q82,6 92,23 Q97,31 87,34 Q71,38 56,30 Q39,37 24,31 Q7,35 12,27Z"/></svg>
+            </div>
+
+            <!-- 双喜字 -->
+            <div class="xi-circle">
+                <span class="xi-text">囍</span>
             </div>
             
+            <!-- 新人姓名 -->
             <div class="names">
-                <span class="name">冉茂军</span>
-                <span class="name-heart">♥</span>
-                <span class="name">胡娟</span>
+                <span class="name">冉先生</span>
+                <span class="name-and">and</span>
+                <span class="name">胡小姐</span>
             </div>
             
-            <div class="date-info">
-                <p class="date-en">August 12th, 2026</p>
-                <p class="date-cn">二〇二六年八月十二日 · 午时</p>
-                <p class="date-lunar">农历六月三十</p>
-            </div>
+            <!-- 婚礼邀请函 -->
+            <p class="invite-title">婚礼邀请函</p>
+            
+            <!-- 地址 -->
+            <p class="address-line">地址：四川省达州市宣汉县清溪镇宏文街</p>
             
             <p class="hint">点击或向右滑动 →</p>
         </div>
